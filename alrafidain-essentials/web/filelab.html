@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>File &amp; Folder Forensics Lab</title><link rel="stylesheet" href="css/filelab.css"></head>
+<body>
+<header><a href="/" data-t="back"></a><button id="lang"></button></header>
+<h1 data-t="title"></h1><p class="warn" data-t="preview"></p>
+<p><label><span data-t="files"></span> <input type="file" id="files" multiple></label></p>
+<p><label><span data-t="folder"></span> <input type="file" id="folder" webkitdirectory></label></p>
+<button id="scan" data-t="scan"></button> <button id="cancel" data-t="cancel" disabled></button>
+<button id="json" data-t="json" disabled></button>
+<p id="state" aria-live="polite"></p><progress id="bar" max="1" value="0" hidden></progress>
+<div id="results"></div>
+<script src="js/filelab_ar.js"></script>
+<script src="js/filelab.js"></script>
+</body></html>

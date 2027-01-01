@@ -1,0 +1,7 @@
+:root{color-scheme:dark light}
+body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;max-width:60rem;margin:auto;padding:1rem}
+header{display:flex;justify-content:space-between}
+.warn{border-inline-start:4px solid #d08a00;padding-inline-start:.6rem}
+details{border:1px solid #8886;border-radius:6px;padding:.5rem;margin:.4rem 0;overflow-wrap:anywhere}
+.suspicious,.confirmed_malicious{border-color:#d33}
+progress{width:100%}
