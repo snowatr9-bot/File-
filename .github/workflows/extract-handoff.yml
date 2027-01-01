@@ -1,0 +1,54 @@
+name: Extract development handoff archive
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "AlRafidain-Essentials_Development-Handoff_2027-01-01.zip"
+      - ".github/workflows/extract-handoff.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Extract archive safely
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          
+          archive = Path("AlRafidain-Essentials_Development-Handoff_2027-01-01.zip")
+          if not archive.is_file():
+              raise SystemExit(f"Archive not found: {archive}")
+          
+          root = Path.cwd().resolve()
+          with ZipFile(archive) as zf:
+              for item in zf.infolist():
+                  target = (root / item.filename).resolve()
+                  if target != root and root not in target.parents:
+                      raise SystemExit(f"Unsafe archive path: {item.filename}")
+              zf.extractall(root)
+          
+          print("Archive extracted successfully.")
+          PY
+
+      - name: Commit extracted project files
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add START_HERE.md alrafidain-essentials
+          if git diff --cached --quiet; then
+            echo "No extracted file changes to commit."
+          else
+            git commit -m "Extract Al-Rafidain development handoff"
+            git push
+          fi
